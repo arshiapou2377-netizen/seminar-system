@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>ثبت حضور</title>
+<style>
+    body {
+        font-family: sans-serif;
+        background: #eef2f7;
+        padding: 20px;
+    }
+    .box {
+        max-width: 400px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px #0002;
+        text-align: center;
+    }
+    input, button {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-top: 10px;
+        font-size: 16px;
+    }
+    button {
+        background: #28a745;
+        color: white;
+        border: none;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>ثبت حضور</h2>
+    <p>کد ملی را وارد کنید:</p>
+
+    <input id="code" placeholder="کد ملی">
+
+    <button onclick="attend()">ثبت حضور</button>
+
+    <p id="msg" style="margin-top:20px;"></p>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbximScgQLfaqtPw4espR6bjXPa47sUE4VVCduGdua6Ldw3fAZ-nqbTs9zl3pah39-qO/exec";
+
+async function attend() {
+    let code = document.getElementById("code").value;
+
+    if (!code) {
+        alert("کد ملی ضروری است");
+        return;
+    }
+
+    let res = await fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify({
+            type: "attendance",
+            code
+        })
+    });
+
+    let text = await res.text();
+    document.getElementById("msg").innerText = text;
+}
+</script>
+
+</body>
+</html>
